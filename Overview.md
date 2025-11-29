@@ -1,61 +1,70 @@
 # 📘 Overview
 
 ## 🎯 Purpose
-The **AI Resume Screening** backend automates candidate evaluation by combining text extraction, embeddings, and intelligent scoring.  
-It allows recruiters or HR systems to process **hundreds of resumes in bulk**, match them against a given **job description**, and output ranked candidates — saving hours of manual effort.
+
+The **AI Resume Screening System** automates candidate evaluation by accepting bulk resume uploads, extracting essential information, and returning AI-generated scores and summaries matched to a specific job description.
+
+It helps recruiters process large volumes of resumes efficiently and consistently, without revealing any internal backend logic or models.
 
 ---
 
-## 🧩 Core Functions
-1. **Resume Parsing**  
-   Extracts structured data such as name, email, skills, education, and work experience from uploaded resumes.
+## 🧩 Core Functions (API-Level Summary)
 
-2. **Embeddings Generation**  
-   Converts parsed resume text and job descriptions into **vector representations** using AI embedding models.
+1. **Resume Upload**
+   - Frontend uploads one or multiple files (PDF/DOCX).
+   - Backend processes them and returns status + processed candidate entries.
 
-3. **Vector Search (FAISS)**  
-   Uses FAISS (Facebook AI Similarity Search) to compare job vectors and resume vectors for similarity scoring.
+2. **Candidate Information Extraction**
+   - The system extracts skills, experience, education, and summary.
+   - These fields are returned via API in a clean JSON structure.
 
-4. **Custom Scoring Engine**  
-   Applies additional logic (skills, experience, education weightage) to fine-tune the candidate matching.
+3. **AI Scoring**
+   - Resume content is compared with the job description.
+   - API returns:
+     - Candidate score
+     - Match summary
+     - Strengths / risks
 
-5. **Export & Reporting**  
-   Once ranked, the results can be exported as **CSV or Excel** for recruiter review.
+4. **Ranking and Results**
+   - API returns a ranked list of candidates based on match quality.
+   - Frontend can display tables, cards, or charts.
+
+5. **Export Support**
+   - Frontend can trigger export APIs (CSV/Excel) to download the results.
+
+> ⚠️ All internal processing like parsing methods, embeddings, scoring logic, and search algorithms are private and not included in the documentation.
 
 ---
 
 ## 🧠 Why It Matters
+
 Traditional resume screening is slow and inconsistent.  
-This backend:
+This system:
+
 - Handles **bulk uploads**
-- Automates **parsing and scoring**
-- Makes **AI-based ranking reproducible**
-- Supports **integration** with any frontend or dashboard
+- Automates **information extraction**
+- Provides **consistent AI-based scoring**
+- Lets teams integrate via a simple **REST API**
+- Works with any frontend UI (React, dashboard, ATS, etc.)
 
 ---
 
-## ⚙️ Key Modules (Backend)
-| Module | Description |
-|--------|--------------|
-| `main.py` | FastAPI app entry point |
-| `db.py` | SQLAlchemy database connection and table initialization |
-| `models.py` | ORM models (User, Job, Resume, Payment, etc.) |
-| `schemas.py` | Pydantic models for request/response validation |
-| `routes/` | Contains grouped route files for auth, upload, job, billing, export |
-| `processors/` | Core logic: parsing, embedding, FAISS search, scoring |
-| `utils.py` | Helper utilities (e.g., file storage, email notifications) |
+## 📊 High-Level Workflow
 
----
+1. User uploads resumes + job description using the frontend.
+2. Backend processes the files internally.
+3. API exposes:
+   - Candidate list
+   - Scores
+   - Summaries
+   - Status updates
+4. Frontend displays results or downloads exports.
 
-## 📊 Workflow Summary
-1. User uploads resumes and a job description.  
-2. The backend creates a **Job record**.  
-3. Background process runs:
-   - Parse resumes → create embeddings → run FAISS search → score candidates.  
-4. Results are stored in the database.  
-5. Recruiter exports results or views shortlist.
+> This workflow hides backend implementation details while still giving contributors a clear understanding of system behavior.
 
 ---
 
 ## 🧭 Next Steps
-Continue to [[Quickstart]] for installation and local setup instructions.
+
+Continue to **[[API Reference]]** to explore available endpoints and their usage.
+
