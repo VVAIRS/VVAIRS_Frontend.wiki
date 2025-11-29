@@ -1,46 +1,64 @@
-# 🎉 Congratulations & Welcome to AI Resume Screening!
+# 🎉 Welcome to the AI Resume Screening System
 
-Congratulations on reaching this stage of development!  
-This project represents a modern **AI-driven Resume Screening System** — built to process and analyze bulk resumes intelligently and efficiently.
-
----
-
-## 🚀 What This Project Does
-- Accepts **multiple resumes** at once (PDF/DOCX formats)
-- **Parses** each resume into structured data
-- Generates **vector embeddings** and compares candidates against job descriptions
-- Produces a **ranked shortlist** of the best-matched candidates
-- Built using **Fast API**, **SQL Alchemy**, and **modular processors** for parsing, embedding, and scoring
+This project is an **AI-powered Resume Screening Platform** that processes resumes in bulk, extracts key information, and scores candidates based on job requirements — exposed via secure backend APIs and a React-based frontend.
 
 ---
 
-## 🧠 Tech Highlights
-- **Language:** Python 3.10+
-- **Framework:** FastAPI  
-- **Database:** SQLite (for local testing; easily switchable to PostgreSQL/MySQL)
-- **Core Modules:**
-  - `processors/parser.py` — resume parsing
-  - `processors/embedding.py` — text embeddings
-  - `processors/scoring.py` — match scoring
-  - `processors/faiss_search.py` — vector similarity search
+## 🚀 What This System Does
+
+- Upload **multiple resumes** at once (`.pdf`, `.docx`)
+- Extracts key candidate information:
+  - Skills
+  - Experience
+  - Education
+  - Work history / summary
+- Sends structured data to an internal AI engine to generate:
+  - **Candidate score**
+  - **Match summary**
+  - **Strengths / risks (reasoning)**
+- Returns clean, structured responses that the frontend can display in tables, lists, or dashboards.
+
+> The backend logic, prompts, and internal processing pipeline are private.  
+> Only the **API contract** and **allowed usage** are exposed in this documentation.
 
 ---
 
-## 🗂️ Wiki Navigation
-- [[Overview]] — learn what the system does and its workflow  
-- [[QuickStart]] — setup & run locally  
-- [[Architecture]] — internal design & data flow  
-- [[API Reference]] — endpoints & usage  
-- [[Database Schema]] — how data is stored  
-- [[Contributing]] — how to help improve the project  
+## 🧠 Tech Stack (What Contributors Need to Know)
+
+- **Frontend:** React + Vite (JavaScript)
+- **Backend Access:** RESTful APIs (FastAPI-based, private repository)
+- **Database:** Managed internally (not exposed in docs)
+- **AI Engine:** Private scoring & summarization pipeline (accessed only via API)
 
 ---
 
-### 👥 For New Developers
-If you’re joining the team or contributing for the first time, start with **[[Overview]]** to understand the system flow before diving into code.
+## 🗂️ Wiki Structure
+
+This wiki is focused on what **frontend contributors** and **API consumers** need.
+
+- [[Overview]] — High-level system summary and purpose (you are here)
+- [[API Reference]] — List of available endpoints and usage rules
+- [[API Data Contracts]] — Request/response JSON structures
+- [[Frontend Integration Guide]] — How to call APIs from React/Vite
+- [[Configuration]] — Frontend environment variables (e.g. API base URL, auth config)
+- [[Troubleshooting & FAQ]] — Common problems and how to handle API errors
+
+> Internal pages like `Architecture`, `Database Schema`, or internal `Security Design`  
+> are intentionally **not documented** here to keep the backend private.
 
 ---
 
-*Author: Surendra Reddy*  
-*Repository: AI Resume Screening*
+## 👥 For New Contributors
 
+If you're new to this project:
+
+1. Start with **[[API Reference]]** to understand what endpoints are available.
+2. Read **[[API Data Contracts]]** to see the exact JSON structures you’ll receive and send.
+3. Follow **[[Frontend Integration Guide]]** to connect the UI to the backend APIs.
+
+You do **not** need access to backend code or database design to work on the frontend or API integration.
+
+---
+
+**Author:** Surendra Reddy  
+**Project:** AI Resume Screening
